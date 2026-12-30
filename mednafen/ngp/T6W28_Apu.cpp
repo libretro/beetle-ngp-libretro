@@ -364,6 +364,8 @@ void T6W28_Apu::save_state(T6W28_ApuState *ret)
       ret->delay[x] = oscs[x]->delay;
       ret->volume_left[x] = oscs[x]->volume_left;
       ret->volume_right[x] = oscs[x]->volume_right;
+      ret->last_amp_left[x] = oscs[x]->last_amp_left;
+      ret->last_amp_right[x] = oscs[x]->last_amp_right;
    }
    for(x = 0; x < 3; x++)
    {
@@ -394,6 +396,8 @@ void T6W28_Apu::load_state(const T6W28_ApuState *state)
       oscs[x]->delay = state->delay[x];
       oscs[x]->volume_left = state->volume_left[x];
       oscs[x]->volume_right = state->volume_right[x];
+      oscs[x]->last_amp_left = state->last_amp_left[x];
+      oscs[x]->last_amp_right = state->last_amp_right[x];
    }
    for(x = 0; x < 3; x++)
    {

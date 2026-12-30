@@ -434,7 +434,7 @@ static int MDFNSS_StateAction_internal(
       if(smem_seek(st, -total, SSEEK_CUR) < 0)
          return 0;
 
-      if(!found) /* Not found.  We are sad! */
+      if(!found && !section->optional) /* Not found.  We are sad! */
          return 0;
    }
    else
@@ -453,6 +453,7 @@ int MDFNSS_StateAction(void *st_p, int load, int data_only, SFORMAT *sf, const c
 
    love.sf       = sf;
    love.name     = name;
+   love.optional = optional;
 
    return MDFNSS_StateAction_internal(st, load, 0, &love);
 }
