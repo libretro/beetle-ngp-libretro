@@ -20,6 +20,8 @@ typedef struct
 	int32_t volume_left[4];
 	int32_t volume_right[4];
 	uint8_t latch_left, latch_right;
+	int32_t last_amp_left[4];
+	int32_t last_amp_right[4];
 } T6W28_ApuState;
 
 class T6W28_Apu
